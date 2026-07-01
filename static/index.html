@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Scorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AI Resume Scorer</h1>
+            <p>Intelligent, structure-driven candidate evaluation.</p>
+        </header>
+
+        <div class="cards-wrapper">
+            <!-- Job Upload Card -->
+            <section class="card glass">
+                <h2>1. Upload Job Description</h2>
+                <form id="jd-form">
+                    <div class="input-group">
+                        <label for="jd-role">Job Role</label>
+                        <input type="text" id="jd-role" placeholder="e.g. Accounting Team Lead" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="jd-text">Job Description</label>
+                        <textarea id="jd-text" rows="6" placeholder="Paste the full job description here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn">
+                        <span class="btn-text">Normalize & Save JD</span>
+                        <div class="loader hidden" id="jd-loader"></div>
+                    </button>
+                </form>
+                <div id="jd-message" class="message hidden"></div>
+                <div id="jd-json-container" class="json-container hidden">
+                    <h3>Normalized JD JSON</h3>
+                    <pre><code id="jd-json-output"></code></pre>
+                </div>
+            </section>
+
+            <!-- Resume Upload Card -->
+            <section class="card glass">
+                <h2>2. Upload & Score Resume</h2>
+                <form id="resume-form">
+                    <div class="input-group">
+                        <label for="resume-role">Job Role to Match</label>
+                        <input type="text" id="resume-role" placeholder="e.g. Accounting Team Lead" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="resume-file">Resume File (PDF, DOCX, Image)</label>
+                        <input type="file" id="resume-file" accept=".pdf,.docx,.png,.jpg,.jpeg" required>
+                    </div>
+                    <button type="submit" class="btn secondary-btn">
+                        <span class="btn-text">Analyze Candidate</span>
+                        <div class="loader hidden" id="resume-loader"></div>
+                    </button>
+                </form>
+                <div id="resume-message" class="message hidden"></div>
+            </section>
+        </div>
+
+        <!-- Results Section -->
+        <section id="results-section" class="card glass results-card hidden">
+            <div class="results-header">
+                <h2>Evaluation Results</h2>
+                <div class="final-score">
+                    <span id="score-value">--</span><span class="out-of">/100</span>
+                </div>
+            </div>
+            
+            <div class="results-grid">
+                <div class="strengths-box">
+                    <h3>👍 Key Strengths</h3>
+                    <ul id="strengths-list"></ul>
+                </div>
+                <div class="concerns-box">
+                    <h3>⚠️ Potential Concerns</h3>
+                    <ul id="concerns-list"></ul>
+                </div>
+            </div>
+
+            <h3>Category Breakdown</h3>
+            <div class="categories-grid" id="categories-grid">
+                <!-- Injected via JS -->
+            </div>
+
+            <h3 style="margin-top: 30px;">Raw JSON Outputs</h3>
+            <div class="json-grid">
+                <div class="json-box">
+                    <h4>Normalized Job</h4>
+                    <pre><code id="res-jd-json-output"></code></pre>
+                </div>
+                <div class="json-box">
+                    <h4>Normalized Resume</h4>
+                    <pre><code id="res-resume-json-output"></code></pre>
+                </div>
+                <div class="json-box" style="grid-column: 1 / -1;">
+                    <h4>LLM Scoring Output</h4>
+                    <pre><code id="res-score-json-output"></code></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>
