@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+pydantic
+azure-ai-projects
+azure-identity
+python-dotenv
+pytest
+requests
+openpyxl
+chromadb
+openai
+nltk
+aiosqlite
