@@ -6,25 +6,8 @@ An intelligent, multi-layer resume scoring engine built with **FastAPI**, **Azur
 
 ## 🏗️ Architecture Overview
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        RECRUITER WORKFLOW                   │
-│                                                             │
-│  Job Description ──► LLM Normalization ──► Stored Job JSON  │
-│                                                ▼            │
-│  Resume (PDF/DOCX) ──► LLM Normalization ──► Resume JSON   │
-│                                                ▼            │
-│         ┌──────────────────────────────────────────┐        │
-│         │           3-LAYER SCORING ENGINE          │        │
-│         │                                          │        │
-│         │  🤖 LLM Evaluation   (65% weight)        │        │
-│         │  🔍 Semantic Similarity (20% weight)     │        │
-│         │  🔤 Keyword Overlap    (15% weight)      │        │
-│         └──────────────────────────────────────────┘        │
-│                                ▼                            │
-│                    Final Candidate Score (0–100)            │
-└─────────────────────────────────────────────────────────────┘
-```
+![AI Resume Scoring Architecture](static/architecture.png)
+
 
 ### Why This Approach?
 
